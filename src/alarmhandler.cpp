@@ -276,6 +276,12 @@ static void addAlarms(Timed::Event::List *events,
             }
         } else {
             e.setReminderFlag();
+            const qint64 seconds = now.secsTo(alarmTime);
+            const QString previewTimes = seconds <= 5 * 60
+                    ? QString::number(qMax<qint64>(1, seconds + 1))
+                    : QStringLiteral("%1,%2").arg(qMin<qint64>(3600, seconds / 2))
+                            .arg(qMin<qint64>(600, seconds / 10));
+            e.setAttribute("previewTimes", previewTimes);
             e.setAlignedSnoozeFlag();
         }
     }
